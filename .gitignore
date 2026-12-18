@@ -1,0 +1,9 @@
+/.idea/
+/*.iml
+/.venv/
+/.coverage*
+/.mypy_cache/
+/.pytest_cache/
+/.ruff_cache/
+*.py[cod]
+__pycache__/
