@@ -1,0 +1,15 @@
+{
+  "domain": "boreas_forecast",
+  "name": "Boreas Forecast",
+  "after_dependencies": ["recorder", "weather"],
+  "categories": ["climate.thermostats_heating", "climate.heat_pumps_air_conditioning"],
+  "codeowners": ["@Sopsy"],
+  "config_flow": true,
+  "documentation": "https://github.com/Sopsy/ha-boreas-forecast",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Sopsy/ha-boreas-forecast/issues",
+  "requirements": ["numpy>=2.3.2,<3"],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

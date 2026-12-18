@@ -1,0 +1,96 @@
+{
+  "entity": {
+    "select": {
+      "fireplace_plan": {
+        "default": "mdi:calendar-clock",
+        "state": {
+          "auto": "mdi:calendar-clock",
+          "daily": "mdi:calendar-sync",
+          "off": "mdi:calendar-remove"
+        }
+      }
+    },
+    "sensor": {
+      "heating_power": {
+        "default": "mdi:radiator"
+      },
+      "heat_demand": {
+        "default": "mdi:heat-wave"
+      },
+      "external_heat_forecast": {
+        "default": "mdi:fireplace"
+      },
+      "heating_energy_today": {
+        "default": "mdi:calendar-today"
+      },
+      "heating_energy_tomorrow": {
+        "default": "mdi:calendar-arrow-right"
+      },
+      "peak_heating_power": {
+        "default": "mdi:summit"
+      },
+      "solar_saving": {
+        "default": "mdi:sun-thermometer"
+      },
+      "solar_saving_today": {
+        "default": "mdi:sun-thermometer-outline"
+      },
+      "effective_outdoor_temperature": {
+        "default": "mdi:home-thermometer-outline"
+      },
+      "measured_cop": {
+        "default": "mdi:heat-pump"
+      },
+      "balance_point": {
+        "default": "mdi:scale-balance"
+      },
+      "heat_loss_per_degree": {
+        "default": "mdi:home-export-outline"
+      },
+      "heating_electricity_per_degree": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "thermal_lag": {
+        "default": "mdi:timer-sand"
+      },
+      "thermal_time_constant": {
+        "default": "mdi:timer-outline"
+      },
+      "sun_delay": {
+        "default": "mdi:sun-clock"
+      },
+      "design_heat_load": {
+        "default": "mdi:snowflake-thermometer"
+      },
+      "design_heating_power": {
+        "default": "mdi:snowflake-thermometer"
+      },
+      "design_temperature": {
+        "default": "mdi:thermometer-low"
+      },
+      "expected_cop": {
+        "default": "mdi:heat-pump-outline"
+      },
+      "learning_status": {
+        "default": "mdi:brain",
+        "state": {
+          "collecting": "mdi:timer-sand-empty",
+          "learning": "mdi:brain",
+          "learned": "mdi:check",
+          "validated": "mdi:check-decagram"
+        }
+      },
+      "forecast_error": {
+        "default": "mdi:bullseye-arrow"
+      }
+    }
+  },
+  "services": {
+    "get_forecast": {
+      "service": "mdi:chart-bell-curve-cumulative"
+    },
+    "plan_firing": {
+      "service": "mdi:fire"
+    }
+  }
+}
