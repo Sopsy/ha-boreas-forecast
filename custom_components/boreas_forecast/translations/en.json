@@ -1,0 +1,234 @@
+{
+  "config": {
+    "abort": {
+      "reconfigure_successful": "Inputs updated. The heating history is kept for inputs that did not change."
+    },
+    "error": {
+      "no_hourly_forecast": "This weather entity has no hourly forecast.",
+      "heating_source_missing": "Select a heating electricity meter or household power.",
+      "heat_without_electricity": "Heat output needs the heating electricity meter, so the COP can be calculated.",
+      "hot_water_without_heat": "Hot water heat output needs the space heating heat output.",
+      "same_meter": "Each meter can only be used once."
+    },
+    "step": {
+      "user": {
+        "title": "Boreas Forecast",
+        "description": "Boreas learns how much your heating uses from outdoor temperature and forecasts it from your weather forecast. Select at least one heating source.",
+        "data": {
+          "weather": "Weather forecast",
+          "outdoor_temperature": "Outdoor temperature",
+          "forecast_attribute": "Forecast attribute"
+        },
+        "data_description": {
+          "weather": "A local weather entity with an hourly forecast, e.g. Met.no. The heating forecast reaches as far as its hourly forecast.",
+          "outdoor_temperature": "A local outdoor temperature sensor in °C, °F or K. Measures the current quarter better than the weather entity, and lets Boreas learn from its long-term statistics on the first day.",
+          "forecast_attribute": "Adds the 15-minute forecast to the power sensors as a forecast attribute, for dashboard cards. It changes every quarter-hour and is sent to every open dashboard, so leave it off unless a card needs it. Planners and automations use the Get heating forecast action."
+        },
+        "sections": {
+          "heating": {
+            "name": "Heating",
+            "description": "A heating meter is learned directly. Without one, Boreas learns heating as the part of household power that follows the weather.",
+            "data": {
+              "heating_energy": "Heating electricity meter",
+              "household_power": "Household power",
+              "invert_household_power": "Invert household power"
+            },
+            "data_description": {
+              "heating_energy": "Cumulative Wh, kWh or MWh used by the heating, including resistive backup. Hourly reports work; reports at least every 20 minutes also give a measured Heating power.",
+              "household_power": "Total household demand in W or kW, including electric heating. Used only without a heating electricity meter. Do not use net grid power.",
+              "invert_household_power": "Turn on if the sensor is negative while the house uses power."
+            }
+          },
+          "heat_pump": {
+            "name": "Heat pump",
+            "description": "With heat output, Boreas learns the house's heat loss and the heat pump's COP separately, which forecasts cold days better.",
+            "data": {
+              "heat_energy": "Space heating heat output",
+              "hot_water_energy": "Hot water heat output"
+            },
+            "data_description": {
+              "heat_energy": "Cumulative heat delivered to the heating system in Wh, kWh or MWh. Needs the heating electricity meter.",
+              "hot_water_energy": "Cumulative heat delivered to hot water. Add it when the heating electricity meter also covers hot water, so its share is left out of the heating forecast."
+            }
+          },
+          "other_inputs": {
+            "name": "Fireplace and sunshine",
+            "description": "Optional inputs that refine the forecast.",
+            "data": {
+              "external_heat": "External heat power",
+              "invert_external_heat": "Invert external heat power",
+              "solar_irradiance": "Solar irradiance",
+              "pv_power": "Live solar power",
+              "invert_pv_power": "Invert live solar power"
+            },
+            "data_description": {
+              "external_heat": "Thermal output of a fireplace or other non-electric heater in W or kW, zero when idle. Learns how much it reduces heating and forecasts the rest of a burn.",
+              "invert_external_heat": "Turn on if the sensor is negative while heating.",
+              "solar_irradiance": "Instantaneous local W/m². Improves the sunshine estimate, and its long-term statistics fill in past sunshine.",
+              "pv_power": "Instantaneous solar production in W or kW. Calibrates the sunshine estimate when there is no irradiance sensor, and its long-term statistics fill in past sunshine.",
+              "invert_pv_power": "Turn on if the sensor is negative while producing."
+            }
+          }
+        }
+      },
+      "reconfigure": {
+        "title": "Boreas Forecast inputs",
+        "description": "Changing the heating meter or household power starts a new history. Changing another input clears only what was measured with it, and Boreas fills it back from long-term statistics and the Open-Meteo weather archive.",
+        "data": {
+          "weather": "Weather forecast",
+          "outdoor_temperature": "Outdoor temperature",
+          "forecast_attribute": "Forecast attribute"
+        },
+        "data_description": {
+          "weather": "A local weather entity with an hourly forecast, e.g. Met.no. The heating forecast reaches as far as its hourly forecast.",
+          "outdoor_temperature": "A local outdoor temperature sensor in °C, °F or K. Measures the current quarter better than the weather entity, and lets Boreas learn from its long-term statistics on the first day.",
+          "forecast_attribute": "Adds the 15-minute forecast to the power sensors as a forecast attribute, for dashboard cards. It changes every quarter-hour and is sent to every open dashboard, so leave it off unless a card needs it. Planners and automations use the Get heating forecast action."
+        },
+        "sections": {
+          "heating": {
+            "name": "Heating",
+            "description": "A heating meter is learned directly. Without one, Boreas learns heating as the part of household power that follows the weather.",
+            "data": {
+              "heating_energy": "Heating electricity meter",
+              "household_power": "Household power",
+              "invert_household_power": "Invert household power"
+            },
+            "data_description": {
+              "heating_energy": "Cumulative Wh, kWh or MWh used by the heating, including resistive backup. Hourly reports work; reports at least every 20 minutes also give a measured Heating power.",
+              "household_power": "Total household demand in W or kW, including electric heating. Used only without a heating electricity meter. Do not use net grid power.",
+              "invert_household_power": "Turn on if the sensor is negative while the house uses power."
+            }
+          },
+          "heat_pump": {
+            "name": "Heat pump",
+            "description": "With heat output, Boreas learns the house's heat loss and the heat pump's COP separately, which forecasts cold days better.",
+            "data": {
+              "heat_energy": "Space heating heat output",
+              "hot_water_energy": "Hot water heat output"
+            },
+            "data_description": {
+              "heat_energy": "Cumulative heat delivered to the heating system in Wh, kWh or MWh. Needs the heating electricity meter.",
+              "hot_water_energy": "Cumulative heat delivered to hot water. Add it when the heating electricity meter also covers hot water, so its share is left out of the heating forecast."
+            }
+          },
+          "other_inputs": {
+            "name": "Fireplace and sunshine",
+            "description": "Optional inputs that refine the forecast.",
+            "data": {
+              "external_heat": "External heat power",
+              "invert_external_heat": "Invert external heat power",
+              "solar_irradiance": "Solar irradiance",
+              "pv_power": "Live solar power",
+              "invert_pv_power": "Invert live solar power"
+            },
+            "data_description": {
+              "external_heat": "Thermal output of a fireplace or other non-electric heater in W or kW, zero when idle. Learns how much it reduces heating and forecasts the rest of a burn.",
+              "invert_external_heat": "Turn on if the sensor is negative while heating.",
+              "solar_irradiance": "Instantaneous local W/m². Improves the sunshine estimate, and its long-term statistics fill in past sunshine.",
+              "pv_power": "Instantaneous solar production in W or kW. Calibrates the sunshine estimate when there is no irradiance sensor, and its long-term statistics fill in past sunshine.",
+              "invert_pv_power": "Turn on if the sensor is negative while producing."
+            }
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "heating_power": {
+        "name": "Heating power",
+        "state_attributes": {
+          "forecast": { "name": "Forecast" }
+        }
+      },
+      "heat_demand": {
+        "name": "Heat demand",
+        "state_attributes": {
+          "forecast": { "name": "Forecast" }
+        }
+      },
+      "external_heat_forecast": {
+        "name": "External heat forecast",
+        "state_attributes": {
+          "forecast": { "name": "Forecast" }
+        }
+      },
+      "balance_point": {
+        "name": "Heating balance point",
+        "state_attributes": {
+          "validated": { "name": "Validated on recent weeks" },
+          "estimated": { "name": "Estimated from colder weather" },
+          "data_days": { "name": "Days of data" }
+        }
+      },
+      "heat_loss_per_degree": {
+        "name": "Heat loss per degree",
+        "state_attributes": {
+          "immediate_w_per_k": { "name": "Immediate (W/K)" },
+          "delayed_w_per_k": { "name": "Delayed (W/K)" },
+          "wind_w_per_k": { "name": "Usual wind (W/K)" },
+          "mean_wind_speed": { "name": "Usual wind speed (m/s)" },
+          "solar_gain": { "name": "Solar gain by wall and sun elevation (W)" },
+          "stored_solar_gain": { "name": "Stored solar gain by roof and wall (W)" },
+          "data_days": { "name": "Days of data" }
+        }
+      },
+      "heating_electricity_per_degree": {
+        "name": "Heating electricity per degree",
+        "state_attributes": {
+          "immediate_w_per_k": { "name": "Immediate (W/K)" },
+          "delayed_w_per_k": { "name": "Delayed (W/K)" },
+          "wind_w_per_k": { "name": "Usual wind (W/K)" },
+          "cold_w_per_k": { "name": "Falling COP (W/K)" },
+          "mean_wind_speed": { "name": "Usual wind speed (m/s)" },
+          "solar_gain": { "name": "Solar gain by wall and sun elevation (W)" },
+          "stored_solar_gain": { "name": "Stored solar gain by roof and wall (W)" },
+          "data_days": { "name": "Days of data" }
+        }
+      },
+      "thermal_delay": {
+        "name": "Thermal delay",
+        "state_attributes": {
+          "validated": { "name": "Validated on recent weeks" },
+          "delayed_share": { "name": "Delayed share (%)" },
+          "average_lag": { "name": "Average lag (h)" },
+          "sun_delay": { "name": "Sun delay through roof and walls (h)" },
+          "data_days": { "name": "Days of data" }
+        }
+      },
+      "expected_cop": {
+        "name": "Expected COP",
+        "state_attributes": {
+          "at_minus_15_c": { "name": "At -15 °C" },
+          "at_minus_7_c": { "name": "At -7 °C" },
+          "at_2_c": { "name": "At 2 °C" },
+          "at_7_c": { "name": "At 7 °C" },
+          "hot_water": { "name": "Hot water COP" },
+          "data_days": { "name": "Days of data" }
+        }
+      }
+    }
+  },
+  "issues": {
+    "missing_input": {
+      "title": "Boreas Forecast input not found",
+      "description": "Boreas Forecast can't find `{entity_id}`, one of its inputs, so its forecast may stop or lose accuracy. If the entity was renamed or removed, choose a replacement with **Reconfigure** on the Boreas Forecast integration."
+    },
+    "no_statistics": {
+      "title": "Boreas Forecast found no long-term statistics",
+      "description": "Boreas Forecast found no usable hourly statistics for its outdoor temperature sensor and heating source, so it learns from live readings instead, which takes a few days. Long-term statistics need a state class: `measurement` for power and temperature, `total` or `total_increasing` for meters. Boreas tries again at the next restart."
+    }
+  },
+  "services": {
+    "get_forecast": {
+      "name": "Get heating forecast",
+      "description": "Returns the heating electricity forecast for each quarter-hour with its 10th and 90th percentile, and heat demand and external heat when their inputs are configured.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Boreas Forecast entry",
+          "description": "The entry to read. Can be left out, as there is only one."
+        }
+      }
+    }
+  }
+}

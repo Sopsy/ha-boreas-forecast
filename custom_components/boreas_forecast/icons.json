@@ -1,0 +1,35 @@
+{
+  "entity": {
+    "sensor": {
+      "heating_power": {
+        "default": "mdi:radiator"
+      },
+      "heat_demand": {
+        "default": "mdi:home-thermometer"
+      },
+      "external_heat_forecast": {
+        "default": "mdi:fireplace"
+      },
+      "balance_point": {
+        "default": "mdi:thermometer-chevron-down"
+      },
+      "heat_loss_per_degree": {
+        "default": "mdi:home-export-outline"
+      },
+      "heating_electricity_per_degree": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "thermal_delay": {
+        "default": "mdi:timer-sand"
+      },
+      "expected_cop": {
+        "default": "mdi:heat-pump-outline"
+      }
+    }
+  },
+  "services": {
+    "get_forecast": {
+      "service": "mdi:chart-bell-curve-cumulative"
+    }
+  }
+}
