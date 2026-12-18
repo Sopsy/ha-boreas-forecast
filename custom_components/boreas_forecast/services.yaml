@@ -1,0 +1,28 @@
+get_forecast:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: boreas_forecast
+plan_firing:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: boreas_forecast
+    start:
+      required: true
+      selector:
+        datetime:
+    size:
+      required: false
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 200
+          step: 5
+          unit_of_measurement: "%"
+          mode: slider
